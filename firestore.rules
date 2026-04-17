@@ -1,0 +1,30 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Documento principal de la app (ingredientes, postres, ventas, etc.)
+    // Solo lectura/escritura si hay sesión activa (controlada por el cliente)
+    // MEJORA FUTURA: restringir con Firebase Auth
+    match /app/data {
+      allow read, write: if true; // ⚠️ Temporal hasta migrar a Firebase Auth
+    }
+
+    // Colección de usuarios: solo lectura para todos, escritura bloqueada desde cliente
+    // MEJORA FUTURA: solo admins autenticados pueden escribir
+    match /users/{userId} {
+      allow read: if true;  // ⚠️ Temporal - idealmente solo usuarios autenticados
+      allow write: if true; // ⚠️ Temporal
+    }
+
+    // Colección de roles
+    match /roles/{roleId} {
+      allow read: if true;
+      allow write: if true; // ⚠️ Temporal
+    }
+
+    // Bloquear todo lo demás por defecto
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

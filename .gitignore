@@ -1,0 +1,17 @@
+# Configuración Firebase (contiene credenciales reales)
+firebase-config.js
+
+# Dependencias
+node_modules/
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# Variables de entorno
+.env
+.env.local
